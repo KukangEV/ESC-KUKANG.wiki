@@ -111,3 +111,16 @@ Namun, perlu diingat bahwa MOSFET IRFZ44N memiliki respon waktu yang relatif lam
 Selain itu, dalam aplikasi ESC yang memerlukan kecepatan motor yang tinggi dan akselerasi yang cepat, MOSFET IRFZ44N mungkin tidak cukup cepat untuk menangani perubahan arus yang cepat. Hal ini dapat menyebabkan MOSFET mengalami overheat dan kegagalan dalam jangka waktu yang lebih singkat. Dalam hal ini, MOSFET yang lebih cepat dan responsif seperti MOSFET IRLB8748 atau IRLB3034 dapat menjadi alternatif yang lebih baik.
 
 Namun, secara keseluruhan, MOSFET IRFZ44N masih menjadi pilihan yang populer dalam perancangan ESC yang cukup sederhana dan relatif rendah kecepatannya, karena harga yang terjangkau dan ketersediaan yang luas di pasar.
+
+# BackEMF
+### Komparator
+(comparator) adalah sebuah perangkat elektronik yang berfungsi membandingkan dua buah sinyal input dan mengeluarkan sinyal output yang menunjukkan hasil perbandingannya. Umumnya, sinyal output dari komparator hanya ada dua kondisi, yaitu HIGH dan LOW, atau bisa juga disebut sebagai 1 dan 0.
+
+Pada rangkaian ESC, komparator digunakan untuk memonitor back EMF yang dihasilkan oleh motor dan menentukan langkah-langkah switching untuk mengontrol arah putaran motor. Ketika back EMF dari salah satu fase melebihi tegangan referensi yang ditentukan, komparator akan menghasilkan sinyal output yang akan di proses oleh mikrokontroler untuk menentukan langkah-langkah switching berikutnya.
+
+Untuk menentukan nilai tegangan referensi pada komparator, dapat dilakukan dengan cara tuning. Langkah-langkah tuning dapat dilakukan dengan cara mengukur amplitudo dari back EMF yang dihasilkan oleh motor, lalu menentukan nilai referensi sesuai dengan setengah dari amplitudo tersebut. Dalam hal ini, dianggap bahwa nilai referensi setengah dari amplitudo akan memberikan hasil terbaik dalam menentukan langkah-langkah switching motor.
+
+Pemilihan komparator yang tepat harus mempertimbangkan spesifikasi ESC, seperti rentang tegangan input, tingkat kebisingan (noise), kecepatan respon, hingga jenis keluaran yang dihasilkan. Beberapa komparator yang sering digunakan pada rangkaian ESC antara lain LM339, LM393, dan LM324.
+
+
+
